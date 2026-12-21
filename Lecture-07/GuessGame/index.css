@@ -1,0 +1,41 @@
+
+form{
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content:center ;
+    text-align: center;
+    min-height: 100vh;
+}
+
+form>*{
+    margin-bottom: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+button{
+    border-radius: 1rem;
+    padding: 1rem;
+}
+
+input{
+    border-radius: 0.5rem;
+    padding: 0.25rem;
+}
+
+#last-guesses, #status, #ans{
+    display: none;
+}
+
+.bg-success{
+background-color: green;
+color: white;
+}
+.bg-danger{
+background-color: red;
+color: white;
+}
+
+#reset-btn{
+    display: none;
+}
