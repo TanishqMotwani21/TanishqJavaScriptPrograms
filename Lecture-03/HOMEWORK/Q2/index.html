@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="index.js" defer></script>
+</head>
+<body>
+    <!-- Temperature Tracker
+•⁠  ⁠Take input: city name and temperature.
+•⁠  ⁠Store the data in an array of objects.
+•⁠  ⁠Find the city with the highest temperature.
+•⁠  ⁠Calculate the average temperature. -->
+<form>
+        <label for="city1">City 1</label>
+        <input type="text" id="city1">
+
+        <label for="temperature1">City 1 Temperature</label>
+        <input type="number" id="temperature1">
+
+<hr>
+        <label for="city2">City 2 </label>
+        <input type="text" id="city2">
+
+        <label for="temperature2">City 2 Temperature</label>
+        <input type="number" id="temperature2">
+
+<hr>
+        <label for="city3">City 3</label>
+        <input type="text" id="city3">
+
+        <label for="temperature3">City 3 Temperature</label>
+        <input type="number" id="temperature3">
+
+<hr>
+        <label for="city4">City 4</label>
+        <input type="text" id="city4">
+
+        <label for="temperature4">City 4 Temperature</label>
+        <input type="number" id="temperature4">
+
+<hr>
+        <button type="button" onclick="highestTemperature()">Highest Temperature</button>
+        <button type="button" onclick="calculateAverage()">Average</button>
+
+
+        <p id="hightemp"></p>
+        <p id="average"></p>
+</form>
+</body>
+</html>
