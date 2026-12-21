@@ -1,0 +1,139 @@
+const boardEl = document.getElementById('board');
+const movesEl = document.getElementById('moves');
+const timerEl = document.getElementById('timer');
+const newGameBtn = document.getElementById('new-game-btn');
+const winMessageEl = document.getElementById('win-message');
+
+let tiles = []; // Array of 16 items: 1-15 and 0 for empty
+let moves = 0;
+let seconds = 0;
+let timerInterval = null;
+let isGameActive = false;
+
+// Initialize or reset the game
+function initGame() {
+  // Start with solved state: [1, 2, ..., 15, 0]
+  tiles = Array.from({ length: 15 }, (_, i) => i + 1);
+  tiles.push(0);
+
+  shuffleBoard(200);
+
+  moves = 0;
+  seconds = 0;
+  isGameActive = true;
+  movesEl.textContent = '0';
+  timerEl.textContent = '0s';
+  winMessageEl.classList.add('hidden');
+
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    if (isGameActive) {
+      seconds++;
+      timerEl.textContent = `${seconds}s`;
+    }
+  }, 1000);
+
+  renderBoard();
+}
+
+// Perform valid random moves so the puzzle is 100% solvable
+function shuffleBoard(shuffleMoves) {
+  let emptyIndex = tiles.indexOf(0);
+  let lastIndex = -1;
+
+  for (let i = 0; i < shuffleMoves; i++) {
+    const neighbors = getValidNeighbors(emptyIndex).filter(idx => idx !== lastIndex);
+    const randomNeighbor = neighbors[Math.floor(Math.random() * neighbors.length)];
+    
+    [tiles[emptyIndex], tiles[randomNeighbor]] = [tiles[randomNeighbor], tiles[emptyIndex]];
+    lastIndex = emptyIndex;
+    emptyIndex = randomNeighbor;
+  }
+}
+
+// Get indices adjacent (up, down, left, right) to a given grid index
+function getValidNeighbors(index) {
+  const neighbors = [];
+  const row = Math.floor(index / 4);
+  const col = index % 4;
+
+  if (row > 0) neighbors.push(index - 4); // Up
+  if (row < 3) neighbors.push(index + 4); // Down
+  if (col > 0) neighbors.push(index - 1); // Left
+  if (col < 3) neighbors.push(index + 1); // Right
+
+  return neighbors;
+}
+
+// Render the 4x4 grid to the DOM
+function renderBoard() {
+  boardEl.innerHTML = '';
+
+  tiles.forEach((value, index) => {
+    const tileEl = document.createElement('div');
+    tileEl.classList.add('tile');
+
+    if (value === 0) {
+      tileEl.classList.add('empty');
+    } else {
+      tileEl.textContent = value;
+      // Highlight orange if the tile is in its target position (value === index + 1)
+      if (value === index + 1) {
+        tileEl.classList.add('correct');
+      }
+      tileEl.addEventListener('click', () => handleTileClick(index));
+    }
+
+    boardEl.appendChild(tileEl);
+  });
+}
+
+// Handle sliding a tile into the empty space
+function handleTileClick(index) {
+  if (!isGameActive) return;
+
+  const emptyIndex = tiles.indexOf(0);
+  const validNeighbors = getValidNeighbors(emptyIndex);
+
+  if (validNeighbors.includes(index)) {
+    [tiles[emptyIndex], tiles[index]] = [tiles[index], tiles[emptyIndex]];
+    moves++;
+    movesEl.textContent = moves;
+    renderBoard();
+    checkWin();
+  }
+}
+
+// Support Arrow Keys for desktop play
+document.addEventListener('keydown', (e) => {
+  if (!isGameActive) return;
+  const emptyIndex = tiles.indexOf(0);
+  const row = Math.floor(emptyIndex / 4);
+  const col = emptyIndex % 4;
+  let targetIndex = -1;
+
+  if (e.key === 'ArrowUp' && row < 3) targetIndex = emptyIndex + 4;
+  if (e.key === 'ArrowDown' && row > 0) targetIndex = emptyIndex - 4;
+  if (e.key === 'ArrowLeft' && col < 3) targetIndex = emptyIndex + 1;
+  if (e.key === 'ArrowRight' && col > 0) targetIndex = emptyIndex - 1;
+
+  if (targetIndex !== -1) {
+    e.preventDefault();
+    handleTileClick(targetIndex);
+  }
+});
+
+// Check if all tiles 1-15 are in order
+function checkWin() {
+  const isWon = tiles.slice(0, 15).every((val, idx) => val === idx + 1);
+  if (isWon) {
+    isGameActive = false;
+    clearInterval(timerInterval);
+    winMessageEl.classList.remove('hidden');
+  }
+}
+
+newGameBtn.addEventListener('click', initGame);
+
+// Start on load
+initGame();

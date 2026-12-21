@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>15 Puzzle</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="game-wrapper">
+    <header class="header">
+      <h1><span class="num-title">15</span> Puzzle</h1>
+    </header>
+
+    <div class="controls">
+      <button id="new-game-btn" class="panel-box btn">new game</button>
+      <div class="panel-box stats">
+        <div class="stat-group">
+          <span class="stat-label">TIME</span>
+          <span id="timer" class="stat-value">0s</span>
+        </div>
+        <div class="stat-group">
+          <span class="stat-label">MOVES</span>
+          <span id="moves" class="stat-value">0</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="board" class="board"></div>
+    <p id="win-message" class="win-message hidden">🎉 Puzzle Solved!</p>
+  </div>
+
+  <script src="index,js"></script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+body {
+  background-color: #4c366b;
+  color: #ffffff;
+  font-family: 'Nunito', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.game-wrapper {
+  width: 100%;
+  max-width: 440px;
+  padding: 20px;
+  text-align: center;
+}
+
+/* Wavy Header */
+.header {
+  padding: 15px 0 25px;
+  margin-bottom: 10px;
+  background-image: repeating-radial-gradient(
+    circle at 0 0,
+    transparent 0,
+    #4c366b 8px
+  ),
+  repeating-linear-gradient(#3f2b5a55, #3f2b5a55);
+  border-radius: 12px;
+}
+
+.header h1 {
+  font-family: 'Pacifico', cursive;
+  font-size: 3.2rem;
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.15);
+}
+
+.header .num-title {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-style: italic;
+}
+
+/* Top Controls */
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 15px;
+}
+
+.panel-box {
+  background-color: #372352;
+  border-radius: 10px;
+  padding: 12px 20px;
+  border: none;
+  color: #ffffff;
+}
+
+.btn {
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #9e8cb8;
+  cursor: pointer;
+  transition: transform 0.1s ease, color 0.2s ease;
+}
+
+.btn:hover {
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.stats {
+  display: flex;
+  gap: 28px;
+  text-align: right;
+}
+
+.stat-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  opacity: 0.9;
+}
+
+.stat-value {
+  font-size: 1.2rem;
+  font-weight: 900;
+}
+
+/* 4x4 Puzzle Board */
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.tile {
+  aspect-ratio: 1 / 1;
+  background-color: #63c4b3;
+  background-image: radial-gradient(circle at 60% 60%, rgba(0, 0, 0, 0.08) 35%, transparent 36%),
+                    radial-gradient(circle at 32% 32%, rgba(0, 0, 0, 0.05) 14%, transparent 15%);
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2.6rem;
+  font-weight: 900;
+  color: #ffffff;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.2s ease;
+}
+
+.tile:hover {
+  transform: scale(1.02);
+}
+
+/* Orange state when tile is in its solved spot */
+.tile.correct {
+  background-color: #e98c3c;
+}
+
+/* Empty Slot */
+.tile.empty {
+  background: #372352;
+  cursor: default;
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+.tile.empty:hover {
+  transform: none;
+}
+
+.win-message {
+  margin-top: 20px;
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: #63c4b3;
+}
+
+.hidden {
+  display: none;
+}
